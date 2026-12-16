@@ -52,11 +52,11 @@
     const t = Math.abs(dif);
     const dias = Math.floor(t/86400);
 
-    if (dif <= 0){
+    if (dif <= 1){
       $('msg').textContent = dias === 0
         ? '¡HOY SE COOBRAAA!'
         : 'YA COBRAMOS HACE:';
-      $('fin').textContent = '🎉💰🎉';
+      //$('fin').textContent = '🎉💰🎉';
     }
     set('d', dias, 'Día', 'Días');
     set('h', Math.floor(t%86400/3600), 'Hora', 'Horas');
