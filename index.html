@@ -44,7 +44,7 @@
 </main>
 <script>
   // Cambiá la fecha acá (año, mes 0-11, día)
-  const META = new Date(2026, 11, 15, 0, 0, 0);
+  const META = new Date(2026, 11, 15, 17, 0, 0);
   const $ = id => document.getElementById(id);
   const set = (k, n, s, p) => { $(k).textContent = n; $('l'+k).textContent = n === 1 ? s : p; };
   function tick(){
@@ -52,11 +52,9 @@
     const t = Math.abs(dif);
     const dias = Math.floor(t/86400);
 
-    if (dif <= 1){
-      $('msg').textContent = dias === 0
-        ? '¡HOY SE COOBRAAA!'
-        : 'YA COBRAMOS HACE:';
-      //$('fin').textContent = '🎉💰🎉';
+    if (dif <= 0){
+      $('msg').textContent = 'YA COBRAMOS HACE:';
+      $('fin').textContent = '';
     }
     set('d', dias, 'Día', 'Días');
     set('h', Math.floor(t%86400/3600), 'Hora', 'Horas');
